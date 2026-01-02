@@ -11,8 +11,7 @@ Não é necessário configurar o AWS CLI manualmente toda vez, pois mapeamos sua
 
 Para iniciar o ambiente, na raiz do projeto, execute:
 ```bash
-docker-compose up -d
-docker-compose exec toolbox bash
+docker-compose run --rm toolbox
 
 ```
 
