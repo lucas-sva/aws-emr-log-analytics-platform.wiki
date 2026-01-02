@@ -19,4 +19,4 @@ A arquitetura é dividida em pilares fundamentais, cada um documentado detalhada
 * **Ambiente de Dev:** Containerized Toolbox (Docker).
 
 ---
-*Para decisões específicas sobre "por que" determinada tecnologia foi escolhida, consulte nossas [ADRs (Architecture Decision Records)](../../tree/main/docs/adr).*
+*Para decisões específicas sobre "por que" determinada tecnologia foi escolhida, consulte nossas [ADRs (Architecture Decision Records)](../../aws-emr-log-analytics-platform/tree/main/docs/adr).*
