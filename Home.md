@@ -16,4 +16,4 @@ A arquitetura é dividida em pilares fundamentais:
 * **CI/CD:** GitHub Actions
 
 ---
-*Para entender as decisões do projeto, como a escolha de cada recurso, consulte as [ADRs (Architecture Decision Records)](../../aws-emr-log-analytics-platform/tree/main/docs/adr).*
+*Para entender cada decisão do projeto, como os recursos escolhidos, consulte as [ADRs (Architecture Decision Records)](../../aws-emr-log-analytics-platform/tree/main/docs/adr).*
