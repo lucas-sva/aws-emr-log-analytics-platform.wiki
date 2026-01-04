@@ -1,0 +1,1 @@
+*Para entender cada decisão do projeto, como os recursos escolhidos, consulte as [ADRs (Architecture Decision Records)](../../aws-emr-log-analytics-platform/tree/main/docs/adr).*
