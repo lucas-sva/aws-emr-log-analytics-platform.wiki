@@ -14,6 +14,3 @@ A arquitetura é dividida em pilares fundamentais:
 * **Infra:** Terraform 1.14.x (Modular)
 * **Cloud:** AWS (S3, VPC, EMR)
 * **CI/CD:** GitHub Actions
-
----
-*Para entender cada decisão do projeto, como os recursos escolhidos, consulte as [ADRs (Architecture Decision Records)](../../aws-emr-log-analytics-platform/tree/main/docs/adr).*
