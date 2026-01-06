@@ -1,31 +1,61 @@
 # Configuração de Ambiente de Desenvolvimento 🛠️
 
-Para garantir a padronização e evitar o "na minha máquina funciona", utilizamos uma **Toolbox customizada** via Docker Compose.
+Para garantir a reprodutibilidade e isolar as dependências do projeto (Terraform, AWS CLI, Python), utilizamos uma **Toolbox Dockerizada**. Siga os passos abaixo para preparar sua máquina.
 
 ## 1. Pré-requisitos
-* **Docker** e **Docker Compose** instalados.
-* **Git** configurado.
+* **Docker** e **Docker Compose** instalados e rodando.
+* **Conta AWS** ativa.
+* **Usuário IAM** criado com chaves de acesso (`Access Key ID` e `Secret Access Key`).
 
-## 2. Subindo a Toolbox
-Não é necessário configurar o AWS CLI manualmente toda vez, pois mapeamos suas credenciais locais para dentro do container.
+## 2. Configurando Credenciais AWS
 
-Para iniciar o ambiente, na raiz do projeto, execute:
+A Toolbox não possui credenciais "chumbadas" no código. Ela foi desenhada para ler as credenciais da sua máquina host (seu Linux/Ubuntu).
+
+Se você nunca configurou a AWS na sua máquina, precisa criar o arquivo de credenciais manualmente:
+
+1.  Crie a pasta `.aws` na raiz do seu usuário:
+    ```bash
+    mkdir -p ~/.aws
+    ```
+2.  Crie o arquivo `credentials` dentro dela:
+    ```bash
+    nano ~/.aws/credentials
+    ```
+3.  Cole suas chaves no formato abaixo:
+    ```ini
+    [default]
+    aws_access_key_id = SUACHAVEAKIADEXEMPLO
+    aws_secret_access_key = suaChaveSecretaSuperLonga/Exemplo
+    region = us-east-2
+    ```
+4.  Salve o arquivo (`Ctrl+O`, `Enter`, `Ctrl+X`).
+
+> **Nota:** O `docker-compose.yml` deste projeto monta o volume `~/.aws:/root/.aws:ro`. Isso significa que o container "enxerga" esse arquivo que você acabou de criar.
+
+## 3. Iniciando a Toolbox
+
+Com as credenciais salvas, inicie o container de ferramentas. Na raiz do projeto, execute:
+
 ```bash
-docker-compose run --rm toolbox
+# Sobe o container e entra no shell interativo
+docker compose run --rm toolbox
 
 ```
 
-## 3. Estrutura de Volumes
+Se tudo der certo, seu terminal mudará para algo como `bash-5.2#`.
 
-O ambiente está configurado para refletir as mudanças em tempo real:
+## 4. Validando a Configuração
 
-* **Código:** O diretório local está mapeado para `/infra` dentro do container.
-* **AWS:** Suas credenciais em `~/.aws` são compartilhadas com o container automaticamente.
+Dentro da Toolbox, teste se o container consegue falar com a AWS usando suas credenciais:
 
-## 4. Comandos Essenciais
+```bash
+aws sts get-caller-identity
 
-Sempre execute as operações de infraestrutura de dentro da Toolbox para garantir o uso do **Terraform 1.14.x**:
+```
 
-* **Formatação:** `terraform fmt -recursive /infra`
-* **Inicialização:** `terraform init`
-* **Validação:** `terraform validate`
+Se retornar um JSON com seu `UserId` e `Account`, você está pronto para rodar o Terraform!
+
+## 5. Estrutura de Pastas (Volumes)
+
+* `/infra`: Mapeado para sua pasta local. Tudo que você edita no PyCharm/VSCode aparece aqui instantaneamente.
+* `/root/.aws`: Mapeado para suas credenciais locais (somente leitura).
