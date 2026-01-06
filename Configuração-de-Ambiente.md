@@ -9,28 +9,43 @@ Para garantir a reprodutibilidade e isolar as dependências do projeto (Terrafor
 
 ## 2. Configurando Credenciais AWS
 
-A Toolbox não possui credenciais "chumbadas" no código. Ela foi desenhada para ler as credenciais da sua máquina host (seu Linux/Ubuntu).
+A Toolbox precisa acessar suas credenciais da AWS para provisionar a infraestrutura. Ela lê essas credenciais diretamente do seu diretório home (`~/.aws/credentials`), mapeado via volume.
 
-Se você nunca configurou a AWS na sua máquina, precisa criar o arquivo de credenciais manualmente:
+Você tem duas formas de criar esse arquivo:
 
-1.  Crie a pasta `.aws` na raiz do seu usuário:
-    ```bash
-    mkdir -p ~/.aws
-    ```
-2.  Crie o arquivo `credentials` dentro dela:
-    ```bash
-    nano ~/.aws/credentials
-    ```
-3.  Cole suas chaves no formato abaixo:
-    ```ini
-    [default]
-    aws_access_key_id = SUACHAVEAKIADEXEMPLO
-    aws_secret_access_key = suaChaveSecretaSuperLonga/Exemplo
-    region = us-east-2
-    ```
-4.  Salve o arquivo (`Ctrl+O`, `Enter`, `Ctrl+X`).
+### Opção A: Via AWS CLI (Recomendado se já instalado)
+Se você já tem o `aws-cli` instalado no seu Linux/Ubuntu, basta rodar o comando abaixo e colar suas chaves quando solicitado. Ele criará os diretórios e arquivos automaticamente.
 
-> **Nota:** O `docker-compose.yml` deste projeto monta o volume `~/.aws:/root/.aws:ro`. Isso significa que o container "enxerga" esse arquivo que você acabou de criar.
+```bash
+aws configure
+
+```
+
+### Opção B: Manualmente (Se não tiver AWS CLI)
+
+Se você não quer instalar o AWS CLI na sua máquina local, deve criar o arquivo manualmente. **Atenção:** Se este arquivo não existir antes de subir o Docker, o mapeamento de volume falhará.
+
+1. Crie o diretório (se não existir):
+```bash
+mkdir -p ~/.aws
+
+```
+
+
+2. Crie/Edite o arquivo de credenciais:
+```bash
+nano ~/.aws/credentials
+
+```
+
+
+3. Insira suas chaves no formato padrão:
+```ini
+[default]
+aws_access_key_id = SUACHAVEAKIADEXEMPLO
+aws_secret_access_key = suaChaveSecretaSuperLonga/Exemplo
+region = us-east-2
+```
 
 ## 3. Iniciando a Toolbox
 
