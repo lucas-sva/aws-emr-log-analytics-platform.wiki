@@ -34,6 +34,3 @@ A documentação está estruturada para guiar desde o setup até a arquitetura p
 3.  **[[Estratégia de Armazenamento]]:** Design dos Buckets S3 e ciclo de vida dos dados.
 4.  **[[Arquitetura de Processamento]]:** Configuração do Cluster EMR, Instance Fleets (Spot vs On-Demand) e Bootstrap Actions.
 5.  **[[Pipelines ETL]]:** (Em construção) Detalhes dos Jobs PySpark e transformação de logs.
-
----
-*Projeto desenvolvido como parte do portfólio de Engenharia de Dados.*
