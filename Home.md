@@ -1,36 +1,29 @@
 # Projeto EMR Log Analytics 🚀
 
-Bem-vindo à documentação oficial do projeto **EMR Log Analytics**. Este portal detalha a jornada de construção de uma plataforma de Big Data escalável, segura e orientada a custos na AWS.
-
-O objetivo é processar logs de aplicações web, transformando dados brutos em insights estruturados, utilizando Infraestrutura como Código (IaC) moderna.
+Bem-vindo à documentação oficial do projeto **EMR Log Analytics**. Este portal detalha a jornada de construção de uma plataforma de Big Data escalável, segura e totalmente automatizada na AWS.
 
 ## 🛠️ Tech Stack & Ferramentas
 
-A solução utiliza uma abordagem "Best of Breed" para Engenharia de Dados:
-
 ### Infraestrutura & DevOps
-* **Terraform:** Gerenciamento de todo o ciclo de vida da infraestrutura (VPC, EMR, S3, IAM).
-* **Docker & Docker Compose:** Padronização do ambiente de desenvolvimento (Toolbox).
-* **GitHub Actions:** Pipeline de CI para validação de código (fmt/validate).
-* **Bash:** Automação de Bootstrap scripts para inicialização de clusters.
+* **Terraform:** IaC modular para toda a stack.
+* **Docker:** Ambiente de desenvolvimento padronizado.
+* **GitHub Actions:** CI/CD para qualidade de código.
 
 ### Cloud (AWS)
-* **Compute:** Amazon EMR 7.1.0 (Hadoop/YARN).
-* **Storage:** Amazon S3 (Camadas Raw, Processed, Administrative).
-* **Networking:** VPC, Private Subnets, Public Subnets, NAT Gateway, VPC Endpoints.
-* **Security:** IAM Roles, Security Groups, Policies.
+* **Compute:** Amazon EMR 7.1.0 (Spark/YARN).
+* **Serverless:** AWS Lambda (Orquestração de Eventos).
+* **Storage:** Amazon S3 (Data Lake em camadas).
+* **Networking:** VPC Privada, Endpoints e NAT Gateway.
 
 ### Engenharia de Dados
-* **Linguagem:** Python 3.x.
-* **Framework:** Apache Spark (PySpark) para processamento distribuído.
-* **Formato de Dados:** Parquet (Snappy compression) para a camada de consumo.
+* **ETL:** PySpark (Batch Processing).
+* **Formato:** Parquet (Otimizado para Analytics).
+* **Pattern:** Event-Driven Architecture (S3 -> Lambda -> EMR).
 
 ## 📚 Navegação pela Documentação
 
-A documentação está estruturada para guiar desde o setup até a arquitetura profunda:
-
-1.  **[[Configuração de Ambiente]]:** Comece aqui! Como configurar Docker e Credenciais AWS.
-2.  **[[Arquitetura de Networking]]:** Detalhes da VPC, isolamento de subnets e fluxo de tráfego.
-3.  **[[Estratégia de Armazenamento]]:** Design dos Buckets S3 e ciclo de vida dos dados.
-4.  **[[Arquitetura de Processamento]]:** Configuração do Cluster EMR, Instance Fleets (Spot vs On-Demand) e Bootstrap Actions.
-5.  **[[Pipelines ETL]]:** (Em construção) Detalhes dos Jobs PySpark e transformação de logs.
+1.  **[[Configuração de Ambiente]]:** Como rodar o projeto localmente.
+2.  **[[Arquitetura de Networking]]:** Detalhes da VPC e Segurança.
+3.  **[[Estratégia de Armazenamento]]:** Design do Data Lake.
+4.  **[[Arquitetura de Processamento]]:** EMR e estratégia FinOps.
+5.  **[[Orquestração Serverless]]:** Como o Lambda integra S3 e EMR.
